@@ -10,15 +10,14 @@ import (
 	gogoproto "github.com/gogo/protobuf/proto"
 	"github.com/prometheus/prometheus/model/histogram"
 	"google.golang.org/grpc/encoding"
-	"google.golang.org/grpc/encoding/proto"
 	"google.golang.org/grpc/mem"
 	protobufproto "google.golang.org/protobuf/proto"
 	"google.golang.org/protobuf/protoadapt"
 )
 
 func init() {
-	c := encoding.GetCodecV2(proto.Name)
-	encoding.RegisterCodecV2(&codecV2{codec: c})
+	// c := encoding.GetCodecV2(proto.Name)
+	// encoding.RegisterCodecV2(&codecV2{codec: c})
 }
 
 // codecV2 customizes gRPC marshalling and unmarshalling.
