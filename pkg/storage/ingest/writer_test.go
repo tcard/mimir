@@ -1212,9 +1212,8 @@ func mockPreallocTimeseries(metricName string) mimirpb.PreallocTimeseries {
 func mockPreallocTimeseriesWithSample(metricName string, ts int64, val float64) mimirpb.PreallocTimeseries {
 	return mimirpb.PreallocTimeseries{
 		TimeSeries: &mimirpb.TimeSeries{
-			Labels:    []mimirpb.LabelAdapter{{Name: "__name__", Value: metricName}},
-			Samples:   []mimirpb.Sample{{TimestampMs: ts, Value: val}},
-			Exemplars: []mimirpb.Exemplar{}, // Makes comparison with unmarshalled TimeSeries easy.
+			Labels:  []mimirpb.LabelAdapter{{Name: "__name__", Value: metricName}},
+			Samples: []mimirpb.Sample{{TimestampMs: ts, Value: val}},
 		},
 	}
 }

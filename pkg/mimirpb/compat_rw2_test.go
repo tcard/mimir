@@ -180,8 +180,6 @@ func TestRW2Unmarshal(t *testing.T) {
 											Value: "test_metric_total",
 										},
 									},
-									Samples:   []Sample{},
-									Exemplars: []Exemplar{},
 								},
 							},
 						},

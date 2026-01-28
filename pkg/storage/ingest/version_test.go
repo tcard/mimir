@@ -316,7 +316,6 @@ func TestRecordSerializer(t *testing.T) {
 				{TimeSeries: &mimirpb.TimeSeries{
 					Labels:    mimirpb.FromLabelsToLabelAdapters(labels.FromStrings(model.MetricNameLabel, "series_2", "pod", "test-application-123456")),
 					Samples:   []mimirpb.Sample{{TimestampMs: 30}},
-					Exemplars: []mimirpb.Exemplar{},
 				}},
 			},
 			Metadata: []*mimirpb.MetricMetadata{
@@ -346,8 +345,6 @@ func TestRecordSerializer(t *testing.T) {
 		expMetadataSeries := []mimirpb.PreallocTimeseries{
 			{TimeSeries: &mimirpb.TimeSeries{
 				Labels:    mimirpb.FromLabelsToLabelAdapters(labels.FromStrings(model.MetricNameLabel, "series_3")),
-				Samples:   []mimirpb.Sample{},
-				Exemplars: []mimirpb.Exemplar{},
 			}},
 		}
 		require.Equal(t, expMetadataSeries, resultReq.Timeseries[2:])

@@ -4,6 +4,7 @@ package mimirpb
 
 import (
 	"fmt"
+	"runtime"
 	"runtime/debug"
 	"testing"
 
@@ -12,6 +13,10 @@ import (
 )
 
 func TestInstrumentRefLeaks(t *testing.T) {
+	if runtime.GOOS == "darwin" && runtime.GOARCH == "arm64" {
+		t.Skip("Skipping on darwin/arm64: debug.SetPanicOnFault does not work correctly (Go runtime bug)")
+	}
+
 	prev := debug.SetPanicOnFault(true)
 	defer debug.SetPanicOnFault(prev)
 
